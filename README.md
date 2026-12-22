@@ -1,2 +1,2 @@
-# fraud-pipeline-aifs
+# Fraud pipeline
 Fraud pipeline (AIFS training project)
