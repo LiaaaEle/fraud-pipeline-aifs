@@ -1,8 +1,6 @@
 ## ETL Architecture Diagram
 
-```markdown
 ![ETL Architecture Diagram: From Source to Gold](../src/ETL_architecture_diagram.png)
-```
 
 ## Transport Table
 
