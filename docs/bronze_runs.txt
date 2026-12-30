@@ -1,0 +1,19 @@
+--- FIRST RUN ---
+
+[UPLOADED] bronze/fraud/batch_id=demo-001/transactions.json
+[UPLOADED] bronze/fraud/batch_id=demo-001/manifest.json
+
+Current objects in Bronze:
+bronze/fraud/batch_id=demo-001/ - 0 bytes
+bronze/fraud/batch_id=demo-001/manifest.json - 164 bytes
+bronze/fraud/batch_id=demo-001/transactions.json - 882 bytes
+
+--- SECOND RUN ---
+
+[SKIPPED] bronze/fraud/batch_id=demo-001/transactions.json already landed with identical content.
+[SKIPPED] bronze/fraud/batch_id=demo-001/manifest.json already landed; keeping original captured_at.
+
+Current objects in Bronze:
+bronze/fraud/batch_id=demo-001/ - 0 bytes
+bronze/fraud/batch_id=demo-001/manifest.json - 164 bytes
+bronze/fraud/batch_id=demo-001/transactions.json - 882 bytes
