@@ -20,4 +20,4 @@
 | 6.3 Usable processing logs                     | M03 D02, M08 D05          | Structured logs for a success and a failure                                                                 |
 | 7.1 Data lineage                               | M03 D03                   | Lineage table and one record traced to its Bronze batch                                                     |
 | 7.2 Backlog and sprints                        | M03 D01                   | Project board with one sprint per checkpoint                                                                |
-| 7.3 Documentation another person can take over | M08 D08 rehearsal         | README, runbook and the teammate's feedback                                                                 |
+| 7.3 Documentation another person can take over | M08 D08 rehearsal         | [README](../README.md) (Setup, Usage, Folder Layout, and Cleanup), runbook and the teammate's feedback                                                                 |
