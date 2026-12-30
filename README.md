@@ -20,7 +20,7 @@ Verify that the prefix is empty:
 aws s3 ls "s3://${S3_BUCKET_NAME}/bronze/fraud/batch_id=demo-001/"
 ```
 
-*(If you created a dedicated sandbox bucket for M03 D01 and no longer need it, empty all zones first and delete the bucket with* `aws s3 rb "s3://${S3_BUCKET_NAME}" --force`*.)*
+*(If you created a dedicated sandbox bucket and no longer need it, empty all zones first and delete the bucket with* `aws s3 rb "s3://${S3_BUCKET_NAME}" --force`*.)*
 
 **2. Clean Local Temporary Files & Caches**
 
