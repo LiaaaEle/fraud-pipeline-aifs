@@ -13,7 +13,7 @@
 | 4.2 Isolation of corrupted records             | M03 D03                   | `rejected/` records with reasons while valid records load                                                   |
 | 4.3 Retries for temporary failures             | M03 D02                   | Simulated timeout, retry limit and final status                                                             |
 | 5.1 Masking of sensitive fields                | M03 D01, M03 D03          | Sensitive fields in the contract, keyed-hash code, minimized samples                                        |
-| 5.2 Externalized secrets                       | M03 D01                   | `.env.example` and no secrets in Git or logs                                                                |
+| 5.2 Externalized secrets                       | M03 D01                   | [.env.example](../.env.example) and no secrets in Git or logs                                                                |
 | 5.3 Secure transport between zones             | M03 D01, final in M08 D10 | Transport table with justifications                                                                         |
 | 6.1 SLA and failure alerting                   | M08 D10                   | SLA definition and alert records for a failure and a delay                                                  |
 | 6.2 Cost estimate                              | M08 D08 rehearsal         | Cost estimate, CPU/RAM reading and one optimization                                                         |
