@@ -8,6 +8,9 @@ import pandas as pd
 from botocore.exceptions import ClientError
 from dotenv import load_dotenv
 
+from datetime import datetime, timezone
+import json
+
 warnings.filterwarnings("ignore")
 
 for _dir in (Path.cwd(), *Path.cwd().parents):
@@ -35,14 +38,31 @@ client = session.client("s3")
 response = client.list_buckets()
 [b["Name"] for b in response["Buckets"]]
 
-S3_BUCKET_NAME = os.environ.get("S3_BUCKET_NAME")
+s3_bucket_name = os.environ.get("S3_BUCKET_NAME")
+batch_id = "demo-001"
+prefix = f"bronze/fraud/batch_id={batch_id}/"
 
 client.upload_file(
     Filename="src/sample_transactions.json",
-    Bucket=S3_BUCKET_NAME,
-    Key="bronze/fraud/batch_id=demo-001/transactions.json",
+    Bucket=s3_bucket_name,
+    Key=f"{prefix}transactions.json",
 )
 
-response = client.list_objects_v2(Bucket=S3_BUCKET_NAME, Prefix="bronze/fraud/batch_id=demo-001/")
+manifest = {
+    "batch_id": batch_id,
+    "captured_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+    "source": "jedha_julie_platform",
+    "ingestion_method": "local_boto3_script",
+    "synthetic": True,
+}
+
+client.put_object(
+    Bucket=s3_bucket_name,
+    Key=f"{prefix}manifest.json",
+    Body=json.dumps(manifest, indent=2),
+    ContentType="application/json",
+)
+
+response = client.list_objects_v2(Bucket=s3_bucket_name, Prefix=prefix)
 for obj in response.get("Contents", []):
     print(obj["Key"], "-", obj["Size"], "bytes")
